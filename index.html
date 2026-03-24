@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Pro - Urelle</title>
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ff4eb8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar TOUJOURS VISIBLE -->
+    <div class="sidebar active" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-tasks"></i> Todo Pro</h2>
+            <button class="toggle-sidebar-btn" id="toggleSidebar"><i class="fas fa-bars"></i></button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" data-tab="dashboard" class="nav-item active">
+                <i class="fas fa-chart-bar"></i> Dashboard
+            </a>
+            <a href="#" data-tab="tasks" class="nav-item">
+                <i class="fas fa-list"></i> Tâches
+            </a>
+            <a href="#" data-tab="settings" class="nav-item">
+                <i class="fas fa-cog"></i> Paramètres
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Tab -->
+        <section id="dashboard" class="tab-content active">
+            <header class="page-header">
+                <h1>Dashboard</h1>
+            </header>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total</h3>
+                    <span class="stat-number" id="totalTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>En cours</h3>
+                    <span class="stat-number" id="progressTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Terminées</h3>
+                    <span class="stat-number" id="doneTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Urgentes</h3>
+                    <span class="stat-number" id="urgentTasks">0</span>
+                </div>
+            </div>
+            <div class="charts-container">
+                <canvas id="progressChart" width="400" height="200"></canvas>
+                <canvas id="statusChart" width="400" height="200"></canvas>
+            </div>
+        </section>
+
+        <!-- Tasks Tab - Formulaire + Filtres -->
+        <section id="tasks" class="tab-content">
+            <header class="page-header">
+                <h1>Mes Tâches</h1>
+            </header>
+
+            <!-- Formulaire Ajout Tâche -->
+            <div class="add-task-section">
+                <div class="input-group">
+                    <input type="text" id="taskTitle" placeholder="Titre de la tâche...">
+                    <input type="date" id="taskDueDate">
+                    <select id="taskPriority">
+                        <option value="normal">Normal</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                    <button id="addTaskBtn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Ajouter
+                    </button>
+                </div>
+            </div>
+
+            <!-- FILTRES ÉTATS (MENU DÉROULANT) -->
+            <div class="filters-section">
+                <label for="taskFilter">Filtrer par état :</label>
+                <select id="taskFilter" class="filter-select">
+                    <option value="all">Toutes</option>
+                    <option value="todo">À faire</option>
+                    <option value="progress">En cours</option>
+                    <option value="done">Terminées</option>
+                </select>
+            </div>
+
+            <!-- Liste des tâches filtrées -->
+            <div class="tasks-list" id="tasksList">
+                <!-- Les tâches apparaîtront ici -->
+            </div>
+        </section>
+
+        <!-- Settings Tab -->
+        <section id="settings" class="tab-content">
+            <header class="page-header">
+                <h1>Paramètres</h1>
+            </header>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label>Thème</label>
+                    <select id="themeSelect">
+                        <option value="rose-violet">Rose Fuchsia</option>
+                        <option value="dark">Dark</option>
+                        <option value="light">Clair</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Notifications échéance</label>
+                    <label class="switch">
+                        <input type="checkbox" id="notificationsToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>Sauvegarde automatique</label>
+                    <label class="switch">
+                        <input type="checkbox" id="autoSaveToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>Affichage échéances</label>
+                    <select id="dateFormat">
+                        <option value="dd/mm">JJ/MM</option>
+                        <option value="mm/dd">MM/JJ</option>
+                    </select>
+                </div>
+                <div class="setting-buttons">
+                    <button class="btn-success" id="exportBtn">📥 Exporter</button>
+                    <button class="btn-danger" id="clearBtn">🗑️ Effacer tout</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
